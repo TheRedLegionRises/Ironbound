@@ -10,6 +10,11 @@ public class PlayerCombat : MonoBehaviour
     private bool isCounterattackActive;
     private AttackOption selectedAttack;
 
+    void Awake()
+    {
+        equipmentSystem = PlayerDataManager.Instance.equipmentSystem;
+    }
+
     private EquipmentItem CurrentWeapon
     {
         get

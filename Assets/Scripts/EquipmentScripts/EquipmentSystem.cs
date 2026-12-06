@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 public class EquipmentSystem : MonoBehaviour
 {
-    public static EquipmentSystem Instance;
+    // public static EquipmentSystem Instance;
 
     [Header("Inventory")]
     public List<EquipmentItem> inventory = new List<EquipmentItem>();
@@ -12,17 +12,17 @@ public class EquipmentSystem : MonoBehaviour
     [Header("Equipped Items")]
     public List<EquipmentItem> equippedItems = new List<EquipmentItem>();
 
-    void Awake()
-    {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
+    // void Awake()
+    // {
+    //     if (Instance != null && Instance != this)
+    //     {
+    //         Destroy(gameObject);
+    //         return;
+    //     }
 
-        Instance = this;
-        DontDestroyOnLoad(gameObject);
-    }
+    //     Instance = this;
+    //     DontDestroyOnLoad(gameObject);
+    // }
         public List<EquipmentItem> GetEquippedItems()
     {
         return equippedItems;

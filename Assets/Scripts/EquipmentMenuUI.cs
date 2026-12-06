@@ -32,7 +32,7 @@ public class EquipmentMenuUI : MonoBehaviour
 
     void Awake()
     {
-        equipmentSystem = EquipmentSystem.Instance;
+        equipmentSystem = PlayerDataManager.Instance.equipmentSystem;
     }
     void Start()
     {
@@ -45,7 +45,7 @@ public class EquipmentMenuUI : MonoBehaviour
 
     public void OpenEquipMenu()
 {
-    equipmentSystem = EquipmentSystem.Instance;
+    equipmentSystem = PlayerDataManager.Instance.equipmentSystem;
 
     if (equipmentSystem == null)
     {

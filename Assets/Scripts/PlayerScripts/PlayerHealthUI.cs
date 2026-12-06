@@ -10,18 +10,44 @@ public class PlayerHealthUI : MonoBehaviour
     public Slider healthSlider;
     public TMP_Text healthText;
 
-    void OnEnable()
+    // void Awake()
+    // {
+    //     healthSystem = PlayerDataManager.Instance.healthSystem;
+    // }
+    void Start()
     {
+
+        // PlayerDataManager manager = PlayerDataManager.Initialize();
+        // healthSystem = manager.healthSystem;
+
+        // healthSystem.OnHealthChanged += UpdateHealthUI;
+
+        // UpdateHealthUI();
+
+        if (PlayerDataManager.Instance == null)
+        {
+            Debug.LogError("PlayerDataManager Instance is missing!");
+            return;
+        }
+
+        healthSystem = PlayerDataManager.Instance.healthSystem;
+
+        if (healthSystem == null)
+        {
+            Debug.LogError("HealthSystem reference is missing from PlayerDataManager!");
+            return;
+        }
         if (healthSystem != null)
         {
             healthSystem.OnHealthChanged += UpdateHealthUI;
+            UpdateHealthUI();
         }
     }
 
-    void Start()
-    {
-        UpdateHealthUI();
-    }
+    // void Start()
+    // {
+    //     UpdateHealthUI();
+    // }
 
     void OnDisable()
     {
@@ -43,6 +69,7 @@ public class PlayerHealthUI : MonoBehaviour
         healthSlider.maxValue = maxHealth;
         healthSlider.value = currentHealth;
 
+        Debug.Log("Health UI updated: " + healthSystem.currentHealth + " / " + healthSystem.MaxHealth);
         // Update text
         healthText.text = currentHealth + " / " + maxHealth;
     }

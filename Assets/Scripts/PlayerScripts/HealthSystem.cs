@@ -6,6 +6,7 @@ using System.Collections.Generic;
 
 public class HealthSystem : MonoBehaviour
 {
+    public static HealthSystem Instance;
     [Header("Health")]
     public int baseMaxHealth = 100;
     public int currentHealth;
@@ -14,6 +15,22 @@ public class HealthSystem : MonoBehaviour
     public EquipmentSystem equipmentSystem;
 
     public bool IsDefeated => currentHealth <= 0;
+
+    void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+
+        DontDestroyOnLoad(gameObject);
+        currentHealth = MaxHealth;
+
+        equipmentSystem = PlayerDataManager.Instance.equipmentSystem;
+    }
 
     public int MaxHealth
     {
@@ -32,11 +49,6 @@ public class HealthSystem : MonoBehaviour
 
     public event Action OnDefeated;
     public event Action OnHealthChanged;
-
-    void Awake()
-    {
-        currentHealth = MaxHealth;
-    }
 
     public int CalculatePlayerDamage(int baseDamage, EquipmentSystem equipment)
     {

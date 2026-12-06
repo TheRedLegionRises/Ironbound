@@ -18,8 +18,14 @@ public class CombatUI : MonoBehaviour
 
     private List<Button> spawnedButtons = new List<Button>();
 
+    // void Awake()
+    // {
+    //     equipmentSystem = PlayerDataManager.Instance.equipmentSystem;
+    // }
+
     void Start()
     {
+        equipmentSystem = PlayerDataManager.Instance.equipmentSystem;
         // RefreshAttackButton();
         RefreshAttackButtons();
 

@@ -75,7 +75,8 @@ public class EnemyAI : MonoBehaviour
 
         GameObject Player = GameObject.FindWithTag("Player"); 
         playerMovement = Player.GetComponent<PlayerMovement>();
-        playerHealth = Player.GetComponent<HealthSystem>();
+        // playerHealth = Player.GetComponent<HealthSystem>();
+        playerHealth = PlayerDataManager.Instance.healthSystem;
         playerCombat = Player.GetComponent<PlayerCombat>();
 
         equipmentSystem = GetComponent<EquipmentSystem>();
