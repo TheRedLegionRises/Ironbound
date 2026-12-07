@@ -12,16 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe07bc14586b5b2418a63051c7b68f67, type: 3}
   m_Name: HeavyPlateArmor
   m_EditorClassIdentifier: Assembly-CSharp::EquipmentItem
-  itemName: 
-  description: 
+  itemName: Heavy Plate Armor
+  description: Most durable option you'll find
   slot: 3
+  requiresBothHands: 0
   attackOptions: []
   abilities: []
-  attackName: Attack
-  attackType: 0
-  attackRange: 1
-  attackAPCost: 2
   damageBonus: 0
-  armorBonus: 20
+  armorBonus: 60
   maxHealthBonus: 0
   bodyArmorType: 3

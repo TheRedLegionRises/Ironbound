@@ -258,6 +258,8 @@ MonoBehaviour:
   townSceneName: Town
   objectiveCoordinateX: 4
   objectiveCoordinateY: 4
+  contractPayment: 500
+  moneySystem: {fileID: 0}
 --- !u!1 &141550157
 GameObject:
   m_ObjectHideFlags: 0
@@ -288,7 +290,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurnManager
   playerMovement: {fileID: 2012041564}
-  playerHealth: {fileID: 2012041566}
   enemies: []
   enemyTurnDelay: 0.3
 --- !u!4 &141550159
@@ -424,7 +425,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 083902e5bc5b84e48933841bdc3e4e18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthUI
-  healthSystem: {fileID: 2012041566}
+  healthSystem: {fileID: 0}
   healthSlider: {fileID: 13713359}
   healthText: {fileID: 394784675}
 --- !u!114 &193809417
@@ -439,7 +440,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 850302b49d401fc458f7862518f1bdee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatUI
-  equipmentSystem: {fileID: 2012041565}
+  equipmentSystem: {fileID: 0}
   playerCombat: {fileID: 2012041567}
   playerMovement: {fileID: 2012041564}
   attackButton: {fileID: 0}
@@ -1434,6 +1435,106 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 618513360}
   m_CullTransparentMesh: 1
+--- !u!1 &689056108
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 689056109}
+  - component: {fileID: 689056110}
+  - component: {fileID: 689056111}
+  - component: {fileID: 689056113}
+  - component: {fileID: 689056112}
+  m_Layer: 0
+  m_Name: PlayerDataManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &689056109
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 689056108}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 519.9719, y: -0.00001, z: 474.28906}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &689056110
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 689056108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5111b83a0c7810c41a0f0e7f418a3d92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentSystem
+  inventory:
+  - {fileID: 11400000, guid: 4c82c0e1764df2348b533e4c2af6ff68, type: 2}
+  - {fileID: 11400000, guid: f0a3d0ecd6421ae43add1df4f480ee28, type: 2}
+  - {fileID: 11400000, guid: 8ae17d5986a034045b3460bd092798fe, type: 2}
+  - {fileID: 11400000, guid: d3bf692c3b51b454bbefaa3a0f99e481, type: 2}
+  equippedItems:
+  - {fileID: 11400000, guid: 308ad1e23e583aa42bf0fc47b9461263, type: 2}
+  - {fileID: 11400000, guid: 4b3a9f52f0da28647a0e3fe484d9baaf, type: 2}
+  - {fileID: 11400000, guid: d14f0740d490b5b4bb6eb2f237e30cf3, type: 2}
+--- !u!114 &689056111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 689056108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cced774f43bca7a42a111f5ced09f99d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthSystem
+  baseMaxHealth: 500
+  currentHealth: 0
+  equipmentSystem: {fileID: 0}
+--- !u!114 &689056112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 689056108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed9a4f1c97a5d0e409d7fb6f52b17033, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDataManager
+  equipmentSystem: {fileID: 0}
+  healthSystem: {fileID: 0}
+  moneySystem: {fileID: 0}
+--- !u!114 &689056113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 689056108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17274d1cd9e388f4da6fd6ebab6879a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMoneySystem
+  startingMoney: 1000
+  currentMoney: 0
 --- !u!1 &768022783
 GameObject:
   m_ObjectHideFlags: 0
@@ -2355,8 +2456,6 @@ GameObject:
   - component: {fileID: 2012041561}
   - component: {fileID: 2012041560}
   - component: {fileID: 2012041564}
-  - component: {fileID: 2012041566}
-  - component: {fileID: 2012041565}
   - component: {fileID: 2012041567}
   m_Layer: 0
   m_Name: Player
@@ -2484,37 +2583,6 @@ MonoBehaviour:
   doubleClickTime: 0.3
   verticalOffset: 0.6
   currentTile: {fileID: 0}
---- !u!114 &2012041565
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2012041559}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5111b83a0c7810c41a0f0e7f418a3d92, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EquipmentSystem
-  inventory: []
-  equippedItems:
-  - {fileID: 11400000, guid: 308ad1e23e583aa42bf0fc47b9461263, type: 2}
-  - {fileID: 11400000, guid: 4b3a9f52f0da28647a0e3fe484d9baaf, type: 2}
---- !u!114 &2012041566
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2012041559}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cced774f43bca7a42a111f5ced09f99d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthSystem
-  baseMaxHealth: 500
-  currentHealth: 0
-  equipmentSystem: {fileID: 2012041565}
 --- !u!114 &2012041567
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2528,7 +2596,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat
   playerMovement: {fileID: 2012041564}
-  equipmentSystem: {fileID: 2012041565}
+  equipmentSystem: {fileID: 0}
 --- !u!1 &2140192499
 GameObject:
   m_ObjectHideFlags: 0
@@ -2611,6 +2679,7 @@ SceneRoots:
   - {fileID: 330585546}
   - {fileID: 410087041}
   - {fileID: 832575519}
+  - {fileID: 689056109}
   - {fileID: 2012041563}
   - {fileID: 1457437015}
   - {fileID: 274397114}

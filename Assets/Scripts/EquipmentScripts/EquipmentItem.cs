@@ -37,6 +37,8 @@ public class EquipmentItem : ScriptableObject
 
     public EquipmentSlot slot;
 
+    public bool requiresBothHands = false;
+
     public List<AttackOption> attackOptions = new List<AttackOption>(); 
     public List<WeaponAbility> abilities = new List<WeaponAbility>();
     //TODO delete after refactor

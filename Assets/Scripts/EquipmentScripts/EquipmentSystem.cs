@@ -4,18 +4,30 @@ using System.Collections.Generic;
 
 public class EquipmentSystem : MonoBehaviour
 {
+    // public static EquipmentSystem Instance;
+
     [Header("Inventory")]
     public List<EquipmentItem> inventory = new List<EquipmentItem>();
 
     [Header("Equipped Items")]
     public List<EquipmentItem> equippedItems = new List<EquipmentItem>();
 
-    // Return all equipped items
-    public List<EquipmentItem> GetEquippedItems()
+    // void Awake()
+    // {
+    //     if (Instance != null && Instance != this)
+    //     {
+    //         Destroy(gameObject);
+    //         return;
+    //     }
+
+    //     Instance = this;
+    //     DontDestroyOnLoad(gameObject);
+    // }
+        public List<EquipmentItem> GetEquippedItems()
     {
         return equippedItems;
     }
-    //Return specific equipped item
+
     public EquipmentItem GetEquippedItem(EquipmentSlot slot)
     {
         return equippedItems.Find(item => item != null && item.slot == slot);
@@ -38,14 +50,26 @@ public class EquipmentSystem : MonoBehaviour
 
     public bool EquipItem(EquipmentItem item)
     {
-        if (item == null)
+        if (item == null || !inventory.Contains(item))
             return false;
 
-        if (!inventory.Contains(item))
+        EquipmentItem mainHand = GetEquippedItem(EquipmentSlot.MainHand);
+
+        if (item.slot == EquipmentSlot.OffHand && mainHand != null && mainHand.requiresBothHands)
             return false;
 
-        EquipmentItem oldItem =
-            GetEquippedItem(item.slot);
+        if (item.slot == EquipmentSlot.MainHand && item.requiresBothHands)
+        {
+            EquipmentItem oldOffHand = GetEquippedItem(EquipmentSlot.OffHand);
+
+            if (oldOffHand != null)
+            {
+                equippedItems.Remove(oldOffHand);
+                inventory.Add(oldOffHand);
+            }
+        }
+
+        EquipmentItem oldItem = GetEquippedItem(item.slot);
 
         inventory.Remove(item);
 

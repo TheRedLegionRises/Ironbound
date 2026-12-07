@@ -13,7 +13,7 @@ public class TurnManager : MonoBehaviour
 
     [Header("References")]
     public PlayerMovement playerMovement;
-    public HealthSystem playerHealth;
+    // public HealthSystem playerHealth;
     public List<EnemyAI> enemies = new List<EnemyAI>();
 
     [Header("Turn Settings")]
@@ -54,7 +54,7 @@ public class TurnManager : MonoBehaviour
             if (enemy == null || !enemy.isAlive)
                 continue;
 
-            if (playerHealth.IsDefeated)
+            if (PlayerDataManager.Instance.healthSystem.IsDefeated)
                 break;
 
             yield return StartCoroutine(enemy.TakeTurn());
@@ -62,7 +62,7 @@ public class TurnManager : MonoBehaviour
             yield return new WaitForSeconds(enemyTurnDelay);
         }
 
-        if (!playerHealth.IsDefeated)
+        if (!PlayerDataManager.Instance.healthSystem.IsDefeated)
         {
             StartPlayerTurn();
         }

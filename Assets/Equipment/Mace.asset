@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe07bc14586b5b2418a63051c7b68f67, type: 3}
   m_Name: Mace
   m_EditorClassIdentifier: Assembly-CSharp::EquipmentItem
-  itemName: 
-  description: 
+  itemName: Mace
+  description: Nice and heavy
   slot: 0
+  requiresBothHands: 0
   attackOptions:
   - attackName: Smash
     attackRange: 1
@@ -22,10 +23,6 @@ MonoBehaviour:
     damageMultiplier: 1
   abilities:
   - {fileID: 11400000, guid: c40a16b36ae3b544cbc1bc89141e4405, type: 2}
-  attackName: Attack
-  attackType: 0
-  attackRange: 1
-  attackAPCost: 2
   damageBonus: 25
   armorBonus: 0
   maxHealthBonus: 0

@@ -158,4 +158,4 @@ MonoBehaviour:
   inventory: []
   equippedItems:
   - {fileID: 11400000, guid: d3bf692c3b51b454bbefaa3a0f99e481, type: 2}
-  - {fileID: 11400000, guid: f0a3d0ecd6421ae43add1df4f480ee28, type: 2}
+  - {fileID: 11400000, guid: 308ad1e23e583aa42bf0fc47b9461263, type: 2}

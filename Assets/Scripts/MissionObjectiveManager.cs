@@ -1,3 +1,4 @@
+using System.Diagnostics.Contracts;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -14,13 +15,18 @@ public class MissionObjectiveManager : MonoBehaviour
 
     public int objectiveCoordinateX = 4;
     public int objectiveCoordinateY = 4;
+    public int contractPayment = 500;
 
     private bool missionCompleted = false;
+
+    public PlayerMoneySystem moneySystem;
 
     void Start()
     {
         if (missionCompletePanel != null)
             missionCompletePanel.SetActive(false);
+
+        moneySystem = PlayerDataManager.Instance.moneySystem;
     }
 
     public void InitializeObjective(GridManager gridManager)
@@ -52,6 +58,8 @@ public class MissionObjectiveManager : MonoBehaviour
         missionCompleted = true;
 
         Debug.Log("Mission Complete!");
+
+        moneySystem.AddMoney(contractPayment);
 
         if (missionCompletePanel != null)
             missionCompletePanel.SetActive(true);
