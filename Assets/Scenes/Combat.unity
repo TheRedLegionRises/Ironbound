@@ -1442,8 +1442,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 689056109}
-  - component: {fileID: 689056111}
   - component: {fileID: 689056110}
+  - component: {fileID: 689056111}
   - component: {fileID: 689056112}
   m_Layer: 0
   m_Name: PlayerDataManager
@@ -1479,10 +1479,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5111b83a0c7810c41a0f0e7f418a3d92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EquipmentSystem
-  inventory: []
+  inventory:
+  - {fileID: 11400000, guid: 4c82c0e1764df2348b533e4c2af6ff68, type: 2}
+  - {fileID: 11400000, guid: f0a3d0ecd6421ae43add1df4f480ee28, type: 2}
+  - {fileID: 11400000, guid: 8ae17d5986a034045b3460bd092798fe, type: 2}
+  - {fileID: 11400000, guid: d3bf692c3b51b454bbefaa3a0f99e481, type: 2}
   equippedItems:
   - {fileID: 11400000, guid: 308ad1e23e583aa42bf0fc47b9461263, type: 2}
   - {fileID: 11400000, guid: 4b3a9f52f0da28647a0e3fe484d9baaf, type: 2}
+  - {fileID: 11400000, guid: d14f0740d490b5b4bb6eb2f237e30cf3, type: 2}
 --- !u!114 &689056111
 MonoBehaviour:
   m_ObjectHideFlags: 0

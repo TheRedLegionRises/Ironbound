@@ -29,7 +29,13 @@ public class HealthSystem : MonoBehaviour
         DontDestroyOnLoad(gameObject);
         currentHealth = MaxHealth;
 
+        
+    }
+
+    void Start()
+    {
         equipmentSystem = PlayerDataManager.Instance.equipmentSystem;
+        // equipmentSystem = GetComponent<EquipmentSystem>();
     }
 
     public int MaxHealth
