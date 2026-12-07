@@ -6,6 +6,7 @@ public class PlayerDataManager : MonoBehaviour
 
     public EquipmentSystem equipmentSystem;
     public HealthSystem healthSystem;
+    public PlayerMoneySystem moneySystem;
 
     void Awake()
     {
@@ -16,22 +17,10 @@ public class PlayerDataManager : MonoBehaviour
         }
         equipmentSystem = GetComponent<EquipmentSystem>();
         healthSystem = GetComponent<HealthSystem>();
+        moneySystem = GetComponent<PlayerMoneySystem>();
         
         Instance = this;
         DontDestroyOnLoad(gameObject);
         
     }
-//     public static PlayerDataManager Initialize()
-//     {
-//         if (Instance != null)
-//             return Instance;
-
-//         GameObject managerObject = new GameObject("PlayerDataManager");
-//         PlayerDataManager manager = managerObject.AddComponent<PlayerDataManager>();
-
-//         manager.equipmentSystem = managerObject.AddComponent<EquipmentSystem>();
-//         manager.healthSystem = managerObject.AddComponent<HealthSystem>();
-
-//         return manager;
-//     }
 }

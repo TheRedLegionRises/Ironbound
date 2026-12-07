@@ -258,6 +258,8 @@ MonoBehaviour:
   townSceneName: Town
   objectiveCoordinateX: 4
   objectiveCoordinateY: 4
+  contractPayment: 500
+  moneySystem: {fileID: 0}
 --- !u!1 &141550157
 GameObject:
   m_ObjectHideFlags: 0
@@ -1444,6 +1446,7 @@ GameObject:
   - component: {fileID: 689056109}
   - component: {fileID: 689056110}
   - component: {fileID: 689056111}
+  - component: {fileID: 689056113}
   - component: {fileID: 689056112}
   m_Layer: 0
   m_Name: PlayerDataManager
@@ -1517,6 +1520,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDataManager
   equipmentSystem: {fileID: 0}
   healthSystem: {fileID: 0}
+  moneySystem: {fileID: 0}
+--- !u!114 &689056113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 689056108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17274d1cd9e388f4da6fd6ebab6879a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMoneySystem
+  startingMoney: 1000
+  currentMoney: 0
 --- !u!1 &768022783
 GameObject:
   m_ObjectHideFlags: 0

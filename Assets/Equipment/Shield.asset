@@ -21,8 +21,7 @@ MonoBehaviour:
     attackRange: 0
     attackAPCost: 3
     damageMultiplier: 1
-  abilities:
-  - {fileID: 0}
+  abilities: []
   damageBonus: 0
   armorBonus: 0
   maxHealthBonus: 0

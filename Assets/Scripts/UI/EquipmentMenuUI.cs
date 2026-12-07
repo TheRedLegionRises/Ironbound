@@ -30,12 +30,13 @@ public class EquipmentMenuUI : MonoBehaviour
     private EquipmentItem selectedItem;
     private EquipmentSlot? selectedEquippedSlot;
 
-    void Awake()
-    {
-        equipmentSystem = PlayerDataManager.Instance.equipmentSystem;
-    }
+    // void Awake()
+    // {
+    //     equipmentSystem = PlayerDataManager.Instance.equipmentSystem;
+    // }
     void Start()
     {
+        equipmentSystem = PlayerDataManager.Instance.equipmentSystem;
         equipButton.onClick.AddListener(EquipSelectedItem);
         unequipButton.onClick.AddListener(UnequipSelectedItem);
 
@@ -44,18 +45,18 @@ public class EquipmentMenuUI : MonoBehaviour
     }
 
     public void OpenEquipMenu()
-{
-    equipmentSystem = PlayerDataManager.Instance.equipmentSystem;
-
-    if (equipmentSystem == null)
     {
-        Debug.LogError("EquipmentSystem could not be found!");
-        return;
-    }
+        equipmentSystem = PlayerDataManager.Instance.equipmentSystem;
 
-    equipMenu.SetActive(true);
-    RefreshUI();
-}
+        if (equipmentSystem == null)
+        {
+            Debug.LogError("EquipmentSystem could not be found!");
+            return;
+        }
+
+        equipMenu.SetActive(true);
+        RefreshUI();
+    }
 
     public void RefreshUI()
     {
